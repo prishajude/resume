@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ProjectEntry from '../components/ProjectEntry.astro';
-import { site, education, interests, resumes } from '../data/site';
+import { site, education, interests, resume } from '../data/site';
 import { featuredProjects, allProjects } from '../lib/projects';
 import hero from '../content/projects/cmos-full-adder-design/adder8b_4op_csa_virtuoso_schematic.png';
 
@@ -20,7 +20,7 @@ const others = (await allProjects()).filter((p) => !p.data.featured);
         Design-for-Testability and EDA R&amp;D.
       </p>
       <div class="cta">
-        <a class="btn primary" href="/resume/">Résumés <span class="arrow">↓</span></a>
+        <a class="btn primary" href={resume.file} download>Resume <span class="arrow">↓</span></a>
         <a class="btn" href="/projects/">Projects</a>
         <a class="btn" href={site.github}>GitHub <span class="arrow">↗</span></a>
         {site.linkedin && <a class="btn" href={site.linkedin}>LinkedIn <span class="arrow">↗</span></a>}
@@ -61,14 +61,13 @@ const others = (await allProjects()).filter((p) => !p.data.featured);
   <section class="section closing">
     <div class="wrap split">
       <div>
-        <p class="label"><span class="n">§ 02</span> Résumé</p>
-        <h2>Two versions, one page each</h2>
+        <p class="label"><span class="n">§ 02</span> Resume</p>
+        <h2>Resume and contact</h2>
       </div>
       <ul class="res">
-        {resumes.map((r) => (
-          <li><a href={r.file} download>{r.title} <span class="arrow">↓ PDF</span></a><span class="note">{r.note}</span></li>
-        ))}
+        <li><a href={resume.file} download>Download resume <span class="arrow">↓ PDF</span></a><span class="note">{resume.note}</span></li>
         <li><a href={`mailto:${site.email}`}>{site.email}</a><span class="note">Email</span></li>
+        {site.linkedin && <li><a href={site.linkedin}>LinkedIn <span class="arrow">↗</span></a><span class="note">Profile</span></li>}
       </ul>
     </div>
   </section>

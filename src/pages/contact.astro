@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 const rows = [
   { label: 'Email', value: site.email, href: `mailto:${site.email}` },
+  ...(site.phone ? [{ label: 'Phone', value: site.phone, href: `tel:${site.phone.replace(/\s/g, '')}` }] : []),
   { label: 'GitHub', value: site.github.replace('https://', ''), href: site.github },
   ...(site.linkedin ? [{ label: 'LinkedIn', value: site.linkedin.replace(/^https:\/\/(www\.)?/, ''), href: site.linkedin }] : []),
 ];
 ---
-<Base title="Contact" description="Contact Prisha Jude by email or GitHub.">
+<Base title="Contact" description="Contact Prisha Jude by email, phone, LinkedIn or GitHub.">
   <section class="section wrap">
     <div class="section-head">
       <p class="label"><span class="n">Contact</span></p>

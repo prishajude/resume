@@ -1,43 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
-import { resumes, education, site } from '../data/site';
+import { resume, education, site } from '../data/site';
 ---
-<Base title="Résumé" description="Download Prisha Jude's résumés: DFT, Digital Design & ASIC Verification, and Semiconductor R&D & EDA Engineering.">
+<Base title="Resume" description="Download Prisha Jude's resume: VLSI design, RTL design and verification, DFT and EDA R&D.">
   <section class="section wrap">
     <div class="section-head">
-      <p class="label"><span class="n">Résumé</span></p>
-      <h1>Résumé</h1>
-      <p>Two one-page versions with the same facts, ordered for different roles.</p>
+      <p class="label"><span class="n">Resume</span></p>
+      <h1>Resume</h1>
+      <p>{resume.note}</p>
     </div>
-    <ul class="docs">
-      {resumes.map((r, i) => (
-        <li>
-          <p class="label"><span class="n">{String(i + 1).padStart(2, '0')}</span> · PDF · 1 page</p>
-          <h2>{r.title}</h2>
-          <p>{r.note}</p>
-          <p class="act">
-            <a class="btn primary" href={r.file} download>Download <span class="arrow">↓</span></a>
-            <a class="btn" href={r.file} target="_blank" rel="noopener">Open in browser <span class="arrow">↗</span></a>
-          </p>
-        </li>
-      ))}
-    </ul>
+    <p class="act">
+      <a class="btn primary" href={resume.file} download>Download PDF <span class="arrow">↓</span></a>
+      <a class="btn" href={resume.file} target="_blank" rel="noopener">Open in browser <span class="arrow">↗</span></a>
+    </p>
+    <object class="pdf" data={resume.file} type="application/pdf" aria-label="Resume preview">
+      <p>Your browser can't show the PDF here. <a href={resume.file}>Open the resume</a>.</p>
+    </object>
     <section class="edu">
       <h2 class="label">Education</h2>
       <p class="deg">{education.degree}</p>
       <p>{education.institution} · {education.years} · CGPA {education.cgpa}</p>
     </section>
-    <p class="contact">Contact: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <p class="contact">Contact: <a href={`mailto:${site.email}`}>{site.email}</a>{site.phone && <> · <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></>}{site.linkedin && <> · <a href={site.linkedin}>LinkedIn</a></>}</p>
   </section>
 </Base>
 <style>
-  .docs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
-  .docs li { border-top: 2px solid var(--ink); padding-top: 1.25rem; }
-  .docs h2 { font-size: var(--step-2); margin: 0.6rem 0; }
-  .docs li > p:not(.label):not(.act) { color: var(--ink-2); }
-  .act { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
-  .edu { margin-top: 3.5rem; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+  .act { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 2rem; }
+  .pdf { display: block; width: 100%; height: min(1100px, 130vw); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-2); }
+  .edu { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
   .edu .deg { font-family: var(--serif); font-size: var(--step-1); margin: 0.5rem 0 0.25rem; }
   .edu p { margin: 0; }
   .contact { margin-top: 2rem; }
+  @media (max-width: 640px) { .pdf { display: none; } }
 </style>

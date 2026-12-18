@@ -9,14 +9,16 @@ export const site = {
   email: 'prisha.jude@gmail.com',
   github: 'https://github.com/prishajude',
   /** Add the full URL when available, e.g. 'https://www.linkedin.com/in/…'. Leave empty to hide. */
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/prisha-jude-9a6788337/',
+  /** Shown on the contact page and in the footer. Leave empty to hide. */
+  phone: '+91 8110834367',
   location: 'Chennai, India',
 };
 
 export const education = {
   institution: 'Vellore Institute of Technology, Chennai',
   degree: 'B.Tech, Electronics Engineering (VLSI Design and Technology)',
-  years: '2024 – 2028 (expected)',
+  years: '2024 – 2028',
   cgpa: '8.66 / 10',
 };
 
@@ -27,18 +29,12 @@ export const interests = [
   'Semiconductor R&D',
 ];
 
-export const resumes = [
-  {
-    title: 'DFT, Digital Design & ASIC Verification',
-    file: '/resumes/Prisha-Jude-Resume-DFT-Digital-Design.pdf',
-    note: 'Leads with RTL verification and the RTL-to-GDSII flow.',
-  },
-  {
-    title: 'Semiconductor R&D & EDA Engineering',
-    file: '/resumes/Prisha-Jude-Resume-RnD-EDA.pdf',
-    note: 'Leads with tool flows, modelling and reproducible analysis.',
-  },
-];
+/** To update: replace public/resumes/Prisha-Jude-Resume.pdf with the new PDF (same filename). */
+export const resume = {
+  title: 'Resume',
+  file: '/resumes/Prisha-Jude-Resume.pdf',
+  note: 'VLSI Design | RTL Design & Verification | DFT & EDA R&D. One page, PDF.',
+};
 
 export const categories = {
   vlsi: 'VLSI & Semiconductor',
@@ -52,6 +48,6 @@ export const nav = [
   { href: '/journey/', label: 'Journey' },
   { href: '/skills/', label: 'Skills' },
   { href: '/about/', label: 'About' },
-  { href: '/resume/', label: 'Résumé' },
+  { href: '/resume/', label: 'Resume' },
   { href: '/contact/', label: 'Contact' },
 ];
