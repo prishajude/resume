@@ -4,6 +4,7 @@ import { allProjects } from '../lib/projects';
 import { milestones } from '../data/milestones';
 import { learning } from '../data/skills';
 import { categories } from '../data/site';
+import { withBase } from '../lib/url';
 
 const projects = await allProjects();
 type Item = { date: string; period: string; title: string; detail: string; href?: string; tag?: string };
@@ -14,7 +15,7 @@ const items: Item[] = [
     period: p.data.period,
     title: p.data.title,
     detail: `${p.data.team}. ${p.data.technologies.slice(0, 4).join(', ')}.`,
-    href: `/projects/${p.id}/`,
+    href: withBase(`/projects/${p.id}/`),
     tag: categories[p.data.categories[0]],
   })),
 ].sort((a, b) => a.date.localeCompare(b.date));

@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/url';
 ---
 <Base title="Page not found">
   <section class="section wrap">
     <p class="label"><span class="n">404</span></p>
     <h1>This page doesn't exist.</h1>
-    <p class="lede">Try the <a href="/projects/">projects</a> or go back to the <a href="/">home page</a>.</p>
+    <p class="lede">Try the <a href={withBase('/projects/')}>projects</a> or go back to the <a href={withBase('/')}>home page</a>.</p>
   </section>
 </Base>

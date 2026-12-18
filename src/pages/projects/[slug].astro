@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Pipeline from '../../components/Pipeline.astro';
 import { allProjects, evidenceLabel, type Project } from '../../lib/projects';
 import { categories } from '../../data/site';
+import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
   const projects = await allProjects();
@@ -22,7 +23,7 @@ const og = `/og/${project.id}.png`;
 <Base title={d.title} description={d.summary} ogImage={og} ogType="article">
   <article class="case">
     <header class="wrap head">
-      <p class="label"><a href="/projects/">Projects</a> / <span class="n">{d.categories.map((c) => categories[c]).join(' · ')}</span></p>
+      <p class="label"><a href={withBase('/projects/')}>Projects</a> / <span class="n">{d.categories.map((c) => categories[c]).join(' · ')}</span></p>
       <h1>{d.title}</h1>
       <p class="lede">{d.summary}</p>
       <dl class="meta">
@@ -87,7 +88,7 @@ const og = `/og/${project.id}.png`;
     </div>
 
     <nav class="wrap nextnav" aria-label="More projects">
-      <a href={`/projects/${next.id}/`}><span class="label">Next project</span><span class="t">{next.data.title} <span class="arrow">→</span></span></a>
+      <a href={withBase(`/projects/${next.id}/`)}><span class="label">Next project</span><span class="t">{next.data.title} <span class="arrow">→</span></span></a>
     </nav>
   </article>
 </Base>

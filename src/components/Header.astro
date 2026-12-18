@@ -1,11 +1,12 @@
 ---
 import { nav, site } from '../data/site';
+import { withBase } from '../lib/url';
 const path = Astro.url.pathname;
-const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+const isCurrent = (href: string) => path === href || path.startsWith(href);
 ---
 <header class="site-header">
   <div class="wrap bar">
-    <a class="mark" href="/" aria-label={`${site.name}, home`}>
+    <a class="mark" href={withBase('/')} aria-label={`${site.name}, home`}>
       <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 3a13 13 0 1 0 8.6 22.75L21 22.1a8.8 8.8 0 0 1-5 1.56" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="11.5" y="11.5" width="9" height="9" fill="var(--accent)"/></svg>
       <span>{site.name}</span>
     </a>

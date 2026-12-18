@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import ProjectEntry from '../components/ProjectEntry.astro';
 import { site, education, interests, resume } from '../data/site';
 import { featuredProjects, allProjects } from '../lib/projects';
+import { withBase } from '../lib/url';
 import hero from '../content/projects/cmos-full-adder-design/adder8b_4op_csa_virtuoso_schematic.png';
 
 const featured = await featuredProjects();
@@ -21,14 +22,14 @@ const others = (await allProjects()).filter((p) => !p.data.featured);
       </p>
       <div class="cta">
         <a class="btn primary" href={resume.file} download>Resume <span class="arrow">↓</span></a>
-        <a class="btn" href="/projects/">Projects</a>
+        <a class="btn" href={withBase('/projects/')}>Projects</a>
         <a class="btn" href={site.github}>GitHub <span class="arrow">↗</span></a>
         {site.linkedin && <a class="btn" href={site.linkedin}>LinkedIn <span class="arrow">↗</span></a>}
       </div>
     </div>
     <figure class="hero-fig">
       <Image src={hero} alt="Cadence Virtuoso schematic of an 8-bit, four-operand carry-save adder built from full-adder cells" widths={[640, 960, 1400]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" fetchpriority="high" data-zoom />
-      <figcaption><span class="fig">Fig. 01</span>8-bit, four-operand carry-save adder I drew in Cadence Virtuoso, 180 nm. <a href="/projects/cmos-full-adder-design/">Case study →</a></figcaption>
+      <figcaption><span class="fig">Fig. 01</span>8-bit, four-operand carry-save adder I drew in Cadence Virtuoso, 180 nm. <a href={withBase('/projects/cmos-full-adder-design/')}>Case study →</a></figcaption>
     </figure>
   </section>
 
@@ -52,7 +53,7 @@ const others = (await allProjects()).filter((p) => !p.data.featured);
       {others.length > 0 && (
         <div class="more">
           <p class="label">Earlier coursework</p>
-          <ul>{others.map((p) => <li><a href={`/projects/${p.id}/`}>{p.data.title}</a> <span class="label">· {p.data.period}</span></li>)}</ul>
+          <ul>{others.map((p) => <li><a href={withBase(`/projects/${p.id}/`)}>{p.data.title}</a> <span class="label">· {p.data.period}</span></li>)}</ul>
         </div>
       )}
     </div>

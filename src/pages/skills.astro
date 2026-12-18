@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { skillGroups, learning } from '../data/skills';
 import { allProjects } from '../lib/projects';
+import { withBase } from '../lib/url';
 const projects = await allProjects();
 const titleOf = Object.fromEntries(projects.map((p) => [p.id, p.data.shortTitle]));
 ---
@@ -17,7 +18,7 @@ const titleOf = Object.fromEntries(projects.map((p) => [p.id, p.data.shortTitle]
         <section class="group">
           <h2>{g.group}</h2>
           <ul class="items">{g.items.map((i) => <li>{i}</li>)}</ul>
-          <p class="used label">Used in: {g.evidence.filter((e) => titleOf[e]).map((e, i, arr) => <><a href={`/projects/${e}/`}>{titleOf[e]}</a>{i < arr.length - 1 ? ' · ' : ''}</>)}</p>
+          <p class="used label">Used in: {g.evidence.filter((e) => titleOf[e]).map((e, i, arr) => <><a href={withBase(`/projects/${e}/`)}>{titleOf[e]}</a>{i < arr.length - 1 ? ' · ' : ''}</>)}</p>
         </section>
       ))}
     </div>

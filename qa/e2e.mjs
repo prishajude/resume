@@ -63,7 +63,7 @@ for (const [vpName, vp] of Object.entries(viewports)) {
     (await page.isVisible('#site-nav')) ? fail('mobile menu does not close on Escape') : ok('mobile menu closes on Escape');
     await page.click('.menu-btn');
   }
-  await page.click('#site-nav a[href="/projects/"]');
+  await page.click('#site-nav a[href$="/projects/"]');
   page.url().endsWith('/projects/') ? ok(`${vpName} nav → projects`) : fail(`${vpName} nav to projects`);
 
   // Filters

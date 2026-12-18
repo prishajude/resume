@@ -31,7 +31,7 @@ def card(out, label, title, visual=None):
     f = font(SERIF, 54); y = 120
     for line in wrap(d, title, f, tw)[:5]:
         d.text((64, y), line, font=f, fill=INK); y += 66
-    d.text((64, 560), 'Prisha Jude · prishajude.github.io', font=font(MONO, 22), fill=INK2)
+    d.text((64, 560), 'Prisha Jude · prishajude.github.io/resume', font=font(MONO, 22), fill=INK2)
     if visual and os.path.exists(visual):
         v = Image.open(visual).convert('RGB'); v.thumbnail((500, 470))
         box = Image.new('RGB', (520, 490), PLATE); box.paste(v, ((520 - v.width) // 2, (490 - v.height) // 2))

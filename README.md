@@ -6,7 +6,7 @@
 
 I'm a B.Tech student in VLSI Design and Technology at Vellore Institute of Technology, Chennai (2024 – 2028, CGPA 8.66/10). I design and verify digital hardware. My work ranges from transistor-level circuits in Cadence Virtuoso to SystemVerilog RTL taken through synthesis and place-and-route. I'm working toward Design for Testability (DFT), EDA and semiconductor R&D.
 
-**Website:** [prishajude.github.io](https://prishajude.github.io) · **Resume:** [PDF](https://prishajude.github.io/resumes/Prisha-Jude-Resume.pdf)
+**Website:** [prishajude.github.io/resume](https://prishajude.github.io/resume/) · **Resume:** [PDF](https://prishajude.github.io/resume/resumes/Prisha-Jude-Resume.pdf)
 
 ## What I've worked on
 
@@ -18,7 +18,7 @@ I'm a B.Tech student in VLSI Design and Technology at Vellore Institute of Techn
 | [WaferIQ: semiconductor lot-yield analysis](https://github.com/prishajude/waferiq-semiconductor-yield-analytics) | Python yield-analysis engine that flags lots below a historical median baseline, covered by 23 unit tests and deployed on AWS serverless. | Python, AWS Lambda, DynamoDB, API Gateway, React |
 | [Op-amp automatic gain control study](https://github.com/prishajude/opamp-agc-circuit-study) | Compared JFET, MOSFET and diode AGC loops in LTspice, and built an audio amplifier on a breadboard. | LTspice |
 
-Full case studies, with schematics, waveforms and results, are on the [website](https://prishajude.github.io/projects/).
+Full case studies, with schematics, waveforms and results, are on the [website](https://prishajude.github.io/resume/projects/).
 
 ## Skills
 

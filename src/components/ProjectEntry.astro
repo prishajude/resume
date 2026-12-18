@@ -3,11 +3,12 @@
 import { Image } from 'astro:assets';
 import type { Project } from '../lib/projects';
 import { categories } from '../data/site';
+import { withBase } from '../lib/url';
 interface Props { project: Project; index?: number; compact?: boolean; headingLevel?: 'h2' | 'h3' }
 const { project, index, compact = false, headingLevel = 'h3' } = Astro.props;
 const d = project.data;
 const H = headingLevel;
-const href = `/projects/${project.id}/`;
+const href = withBase(`/projects/${project.id}/`);
 const lead = d.keyResults[0];
 ---
 <article class:list={['entry', { compact }]} data-categories={d.categories.join(' ')}>
