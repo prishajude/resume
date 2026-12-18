@@ -40,7 +40,6 @@ ok   tablet filter software: 1/5
 ok   tablet filter all restores 5
 ok   tablet lightbox opens with Enter
 ok   tablet lightbox closes with Escape
-ok   download /resumes/Prisha-Jude-Resume-DFT-Digital-Design.pdf (64767 bytes, valid PDF)
-ok   download /resumes/Prisha-Jude-Resume-RnD-EDA.pdf (65113 bytes, valid PDF)
+ok   download /resumes/Prisha-Jude-Resume.pdf (73496 bytes, valid PDF)
 
 failures: 0
