@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { skillGroups, learning } from '../data/skills';
+import { allProjects } from '../lib/projects';
+const projects = await allProjects();
+const titleOf = Object.fromEntries(projects.map((p) => [p.id, p.data.shortTitle]));
+---
+<Base title="Technical skills" description="Technical skills of Prisha Jude, each linked to the project where it was used: Verilog, SystemVerilog, Cadence Virtuoso, Yosys, OpenROAD, LTspice, Python.">
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="label"><span class="n">Skills</span></p>
+      <h1>Technical skills</h1>
+      <p>Each group links to the projects where I used those skills.</p>
+    </div>
+    <div class="groups">
+      {skillGroups.map((g) => (
+        <section class="group">
+          <h2>{g.group}</h2>
+          <ul class="items">{g.items.map((i) => <li>{i}</li>)}</ul>
+          <p class="used label">Used in: {g.evidence.filter((e) => titleOf[e]).map((e, i, arr) => <><a href={`/projects/${e}/`}>{titleOf[e]}</a>{i < arr.length - 1 ? ' · ' : ''}</>)}</p>
+        </section>
+      ))}
+    </div>
+    <section class="learning">
+      <p class="label"><span class="n">Currently learning</span>, not yet demonstrated in a project</p>
+      <ul>{learning.map((l) => <li>{l}</li>)}</ul>
+    </section>
+  </section>
+</Base>
+<style>
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); border-top: 1px solid var(--ink); }
+  .group { padding: 1.5rem 1.5rem 1.75rem 0; border-bottom: 1px solid var(--rule); }
+  .group h2 { font-size: var(--step-1); margin-bottom: 0.75rem; }
+  .items { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.3rem; }
+  .used { text-transform: none; letter-spacing: 0.01em; line-height: 1.6; }
+  .used a { color: var(--ink-2); }
+  .learning { margin-top: 3rem; padding: 1.5rem; border: 1px dashed var(--rule-strong); border-radius: var(--radius); }
+  .learning ul { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0.75rem 0 0; padding-left: 1.1rem; }
+</style>

@@ -1,0 +1,44 @@
+---
+// Click any image marked [data-zoom] (or inside .case-body) to view it full size.
+---
+<dialog class="lightbox" aria-label="Enlarged figure">
+  <form method="dialog"><button class="close" aria-label="Close enlarged figure">Close ✕</button></form>
+  <div class="lb-frame"></div>
+  <p class="lb-caption"></p>
+</dialog>
+
+<style>
+  .lightbox { border: 0; padding: 0; background: #0f141c; color: #e9e4da; width: min(96vw, 1600px); max-height: 94vh; border-radius: var(--radius); }
+  .lightbox::backdrop { background: rgb(10 13 18 / 0.82); }
+  .lightbox :global(.lb-frame img) { width: 100%; height: auto; max-height: 82vh; object-fit: contain; background: #0f141c; }
+  .close { position: sticky; top: 0; margin-left: auto; display: block; min-height: 44px; padding: 0 1rem; font: 500 0.9rem var(--sans); color: #e9e4da; background: transparent; border: 0; cursor: pointer; }
+  .lb-caption { margin: 0; padding: 0.75rem 1rem 1rem; font-size: 0.9rem; color: #c9c2b6; }
+</style>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  if (dlg) {
+    const frame = dlg.querySelector('.lb-frame')!;
+    const cap = dlg.querySelector('.lb-caption')!;
+    const targets = document.querySelectorAll<HTMLImageElement>('img[data-zoom], .case-body img');
+    targets.forEach((img) => {
+      img.style.cursor = 'zoom-in';
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', `Enlarge: ${img.alt}`);
+      const open = () => {
+        const big = document.createElement('img');
+        big.src = img.dataset.full || img.currentSrc || img.src;
+        big.alt = img.alt;
+        frame.replaceChildren(big);
+        const fc = img.closest('figure')?.querySelector('figcaption')
+          ?? (img.parentElement?.nextElementSibling?.classList.contains('cap') ? img.parentElement.nextElementSibling : null);
+        cap.textContent = fc?.textContent?.trim() || img.alt;
+        dlg.showModal();
+      };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+</script>

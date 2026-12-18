@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const rows = [
+  { label: 'Email', value: site.email, href: `mailto:${site.email}` },
+  { label: 'GitHub', value: site.github.replace('https://', ''), href: site.github },
+  ...(site.linkedin ? [{ label: 'LinkedIn', value: site.linkedin.replace(/^https:\/\/(www\.)?/, ''), href: site.linkedin }] : []),
+];
+---
+<Base title="Contact" description="Contact Prisha Jude by email or GitHub.">
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="label"><span class="n">Contact</span></p>
+      <h1>Contact</h1>
+      <p>For internships and project questions, email is quickest.</p>
+    </div>
+    <dl class="rows">
+      {rows.map((r) => (<div><dt class="label">{r.label}</dt><dd><a href={r.href}>{r.value}</a></dd></div>))}
+    </dl>
+  </section>
+</Base>
+<style>
+  .rows { margin: 0; border-top: 1px solid var(--ink); max-width: 720px; }
+  .rows div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .rows dd { margin: 0; font-family: var(--serif); font-size: var(--step-1); overflow-wrap: anywhere; }
+  .rows a { text-decoration: none; }
+  .rows a:hover { text-decoration: underline; }
+  @media (max-width: 520px) { .rows div { grid-template-columns: 1fr; gap: 0.2rem; } }
+</style>

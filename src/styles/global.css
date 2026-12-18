@@ -1,0 +1,117 @@
+/* ------------------------------------------------------------------
+   Prisha Jude — portfolio styles
+   Palette: warm paper, navy-charcoal ink, one copper accent
+   (copper = the interconnect metal on a die; used sparingly).
+------------------------------------------------------------------- */
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+:root {
+  --paper: #f7f4ee;
+  --paper-2: #eee8dd;
+  --ink: #1b2330;
+  --ink-2: #4b5363;
+  --muted: #5f636c;
+  --rule: #d8d0c2;
+  --rule-strong: #b9ae9c;
+  --accent: #9a4723;
+  --accent-ink: #7e3a1c;
+  --plate: #141a24;
+
+  --serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.88rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.4rem);
+  --step-2: clamp(1.45rem, 1.25rem + 0.9vw, 1.95rem);
+  --step-3: clamp(1.85rem, 1.45rem + 1.8vw, 2.9rem);
+  --step-4: clamp(2.5rem, 1.7rem + 3.6vw, 4.6rem);
+
+  --wrap: 1160px;
+  --gutter: clamp(1.15rem, 0.6rem + 2.6vw, 2.5rem);
+  --radius: 3px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration-color: var(--rule-strong); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+::selection { background: #e9cdb9; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; margin: 0; font-optical-sizing: auto; }
+h1 { font-size: var(--step-4); letter-spacing: -0.02em; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-1); }
+p { margin: 0 0 1em; }
+
+.wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
+.narrow { max-width: 68ch; }
+
+.skip { position: absolute; left: -999px; top: 0.5rem; background: var(--ink); color: var(--paper); padding: 0.6rem 1rem; z-index: 100; }
+.skip:focus { left: 0.5rem; }
+
+/* Small monospaced labels, like the coordinates on a reticle */
+.label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.label .n { color: var(--accent); }
+
+/* Section heading with a scribe-line rule */
+.section { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem); }
+.section + .section { border-top: 1px solid var(--rule); }
+.section-head { display: grid; gap: 0.75rem; margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem); }
+.section-head p { color: var(--ink-2); max-width: 60ch; margin: 0; }
+
+.lede { font-family: var(--serif); font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  min-height: 44px; padding: 0.55rem 1.05rem;
+  border: 1px solid var(--ink); border-radius: var(--radius);
+  font-family: var(--sans); font-weight: 500; font-size: 0.95rem;
+  text-decoration: none; color: var(--ink); background: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+.arrow { font-family: var(--mono); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; list-style: none; padding: 0; margin: 0; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); }
+
+.evidence { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.evidence::before { content: ''; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.4rem; border: 1px solid currentColor; vertical-align: 0.05em; }
+.evidence[data-kind='reproduced'] { color: var(--accent-ink); }
+.evidence[data-kind='reproduced']::before { background: currentColor; }
+
+/* Figures: real engineering visuals on a dark "plate" when they are screenshots */
+figure { margin: 0; }
+figcaption { margin-top: 0.6rem; font-size: var(--step--1); color: var(--muted); line-height: 1.45; }
+figcaption .fig { font-family: var(--mono); color: var(--ink-2); margin-right: 0.35rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

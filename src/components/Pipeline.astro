@@ -1,0 +1,25 @@
+---
+interface Props { steps: { label: string; detail?: string }[]; caption?: string }
+const { steps, caption } = Astro.props;
+---
+<figure class="pipeline">
+  <ol>
+    {steps.map((s) => (
+      <li><span class="blk"><span class="lbl">{s.label}</span>{s.detail && <span class="dt">{s.detail}</span>}</span></li>
+    ))}
+  </ol>
+  {caption && <figcaption><span class="fig">Block diagram</span>{caption}</figcaption>}
+</figure>
+<style>
+  .pipeline ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.6rem 0; }
+  .pipeline li { display: flex; align-items: center; }
+  .pipeline li:not(:last-child)::after { content: '→'; font-family: var(--mono); color: var(--accent); padding: 0 0.55rem; }
+  .blk { display: grid; gap: 0.1rem; padding: 0.55rem 0.8rem; border: 1px solid var(--ink); background: var(--paper); border-radius: var(--radius); min-width: 7.5rem; }
+  .lbl { font-family: var(--mono); font-size: 0.82rem; font-weight: 500; }
+  .dt { font-size: 0.78rem; color: var(--muted); }
+  @media (max-width: 640px) {
+    .pipeline ol { flex-direction: column; align-items: stretch; }
+    .pipeline li { flex-direction: column; align-items: stretch; }
+    .pipeline li:not(:last-child)::after { content: '↓'; padding: 0.2rem 0; text-align: center; }
+  }
+</style>

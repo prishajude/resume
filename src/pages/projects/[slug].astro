@@ -1,0 +1,151 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Pipeline from '../../components/Pipeline.astro';
+import { allProjects, evidenceLabel, type Project } from '../../lib/projects';
+import { categories } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = await allProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+interface Props { project: Project; next: Project }
+const { project, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const og = `/og/${project.id}.png`;
+---
+<Base title={d.title} description={d.summary} ogImage={og} ogType="article">
+  <article class="case">
+    <header class="wrap head">
+      <p class="label"><a href="/projects/">Projects</a> / <span class="n">{d.categories.map((c) => categories[c]).join(' · ')}</span></p>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+      <dl class="meta">
+        <div><dt class="label">Completed</dt><dd>{d.period}</dd></div>
+        <div><dt class="label">Context</dt><dd>{d.context}</dd></div>
+        <div><dt class="label">Team</dt><dd>{d.team}</dd></div>
+        <div><dt class="label">Tools</dt><dd>{d.technologies.join(', ')}</dd></div>
+      </dl>
+      <p class="links">
+        <a class="btn primary" href={d.repo}>Project repository <span class="arrow">↗</span></a>
+        {d.sourceRepo && <a class="btn" href={d.sourceRepo}>Team source code <span class="arrow">↗</span></a>}
+      </p>
+    </header>
+
+    {d.thumbnail && (
+      <div class="wrap">
+        <figure class="lead-fig">
+          <Image src={d.thumbnail} alt={d.thumbnailAlt ?? ''} widths={[800, 1200]} sizes="(max-width: 1200px) 100vw, 1160px" loading="eager" data-zoom />
+          {d.thumbnailCaption && <figcaption>{d.thumbnailCaption}</figcaption>}
+        </figure>
+      </div>
+    )}
+
+    {d.keyResults.length > 0 && (
+      <section class="wrap results" aria-labelledby="kr">
+        <h2 id="kr" class="label">Key results</h2>
+        <ul>
+          {d.keyResults.map((r) => (
+            <li>
+              <span class="v">{r.value}</span>
+              <span class="l">{r.label}</span>
+              <span class="evidence" data-kind={r.evidence}>{evidenceLabel[r.evidence]}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {d.pipeline && (
+      <section class="wrap band" aria-labelledby="bd">
+        <h2 id="bd" class="label">Block diagram</h2>
+        <Pipeline steps={d.pipeline} caption={d.pipelineCaption} />
+      </section>
+    )}
+
+    <div class="wrap body-grid">
+      <aside class="side">
+        <div>
+          <p class="label">Contribution</p>
+          <p>{d.contribution}</p>
+        </div>
+        <div>
+          <p class="label">Evidence labels</p>
+          <ul class="legend">
+            {Object.entries(evidenceLabel).map(([k, v]) => <li class="evidence" data-kind={k}>{v}</li>)}
+          </ul>
+        </div>
+      </aside>
+      <div class="case-body">
+        <Content />
+      </div>
+    </div>
+
+    <nav class="wrap nextnav" aria-label="More projects">
+      <a href={`/projects/${next.id}/`}><span class="label">Next project</span><span class="t">{next.data.title} <span class="arrow">→</span></span></a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .head { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) 2rem; }
+  .head h1 { font-size: var(--step-3); max-width: 24ch; margin: 1rem 0 1.25rem; }
+  .head .lede { max-width: 62ch; }
+  .meta { display: grid; grid-template-columns: 0.6fr 1.3fr 0.9fr 1.4fr; gap: 0; margin: 2rem 0 1.5rem; border-top: 1px solid var(--ink); }
+  .meta > div { padding: 0.9rem 1rem 0.9rem 0; }
+  .meta > div + div { padding-left: 1rem; border-left: 1px solid var(--rule); }
+  .meta dd { margin: 0.4rem 0 0; font-size: 0.95rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .lead-fig :global(img) { width: 100%; max-height: 640px; object-fit: contain; background: var(--plate); border-radius: var(--radius); }
+  .results { margin-top: 2.5rem; }
+  .band { margin-top: 2.5rem; }
+  .band h2 { margin-bottom: 0.9rem; }
+  .results ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); border-top: 1px solid var(--ink); }
+  .results li { display: grid; align-content: start; gap: 0.35rem; padding: 1.1rem 1.1rem 1.2rem 0; border-bottom: 1px solid var(--rule); }
+  .results li + li { padding-left: 1.1rem; border-left: 1px solid var(--rule); }
+  .v { font-family: var(--serif); font-size: var(--step-2); line-height: 1.1; }
+  .l { font-size: 0.92rem; color: var(--ink-2); }
+  .body-grid { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(1.5rem, 1rem + 4vw, 5rem); padding-block: 3rem 4rem; }
+  .side { display: grid; gap: 2rem; align-content: start; position: sticky; top: 5.5rem; }
+  .side p { font-size: 0.93rem; color: var(--ink-2); margin: 0.4rem 0 0; }
+  .legend { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.45rem; }
+
+  .case-body { max-width: 76ch; }
+  .case-body :global(h2) { font-size: var(--step-2); margin: 2.75rem 0 1rem; }
+  .case-body :global(h2:first-child) { margin-top: 0; }
+  .case-body :global(ul) { padding-left: 1.2rem; }
+  .case-body :global(li) { margin-bottom: 0.4rem; }
+  .case-body :global(img) { width: 100%; height: auto; margin-top: 1.75rem; border-radius: var(--radius); background: var(--plate); border: 1px solid var(--rule); }
+  .case-body :global(img[src$='.svg']) { background: #fff; padding: 0.5rem; }
+  .case-body :global(p:has(> img)) { margin: 0; }
+  .case-body :global(.cap) { font-size: var(--step--1); color: var(--muted); margin: 0.6rem 0 1.75rem; }
+  .case-body :global(.cap .fig) { font-family: var(--mono); color: var(--ink-2); margin-right: 0.5rem; }
+  .case-body :global(table) { width: 100%; border-collapse: collapse; margin: 1.25rem 0 1.75rem; font-size: 0.9rem; display: block; overflow-x: auto; }
+  .case-body :global(th), .case-body :global(td) { text-align: left; padding: 0.55rem 0.9rem 0.55rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .case-body :global(th) { font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border-bottom-color: var(--ink); }
+  .case-body :global(code) { font-family: var(--mono); font-size: 0.88em; background: var(--paper-2); padding: 0.08em 0.3em; border-radius: 2px; }
+  .case-body :global(.pipeline) { margin: 0.5rem 0 2rem; }
+
+  .nextnav { border-top: 1px solid var(--ink); padding-block: 1.5rem 3rem; }
+  .nextnav a { display: grid; gap: 0.3rem; text-decoration: none; }
+  .nextnav .t { font-family: var(--serif); font-size: var(--step-1); }
+
+  @media (max-width: 900px) {
+    .meta { grid-template-columns: 1fr 1fr; }
+    .meta > div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .meta > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    .body-grid { grid-template-columns: 1fr; }
+    .side { position: static; grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .meta { grid-template-columns: 1fr; }
+    .meta > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+    .side { grid-template-columns: 1fr; }
+    .results li + li { padding-left: 0; border-left: 0; }
+  }
+</style>

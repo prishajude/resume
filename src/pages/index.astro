@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProjectEntry from '../components/ProjectEntry.astro';
+import { site, education, interests, resumes } from '../data/site';
+import { featuredProjects, allProjects } from '../lib/projects';
+import hero from '../content/projects/cmos-full-adder-design/adder8b_4op_csa_virtuoso_schematic.png';
+
+const featured = await featuredProjects();
+const others = (await allProjects()).filter((p) => !p.data.featured);
+---
+<Base>
+  <section class="hero wrap">
+    <div class="intro">
+      <p class="label"><span class="n">VLSI Design &amp; Technology</span> · VIT Chennai · Class of 2028</p>
+      <h1>{site.name}</h1>
+      <p class="lede">
+        I design and verify digital hardware, from transistor-level circuits in Cadence Virtuoso
+        to SystemVerilog RTL taken through synthesis and place-and-route. I'm working toward
+        Design-for-Testability and EDA R&amp;D.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="/resume/">Résumés <span class="arrow">↓</span></a>
+        <a class="btn" href="/projects/">Projects</a>
+        <a class="btn" href={site.github}>GitHub <span class="arrow">↗</span></a>
+        {site.linkedin && <a class="btn" href={site.linkedin}>LinkedIn <span class="arrow">↗</span></a>}
+      </div>
+    </div>
+    <figure class="hero-fig">
+      <Image src={hero} alt="Cadence Virtuoso schematic of an 8-bit, four-operand carry-save adder built from full-adder cells" widths={[640, 960, 1400]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" fetchpriority="high" data-zoom />
+      <figcaption><span class="fig">Fig. 01</span>8-bit, four-operand carry-save adder I drew in Cadence Virtuoso, 180 nm. <a href="/projects/cmos-full-adder-design/">Case study →</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="facts wrap" aria-label="At a glance">
+    <dl>
+      <div><dt class="label">Education</dt><dd>{education.degree}<br /><span class="sub">{education.institution} · {education.years}</span></dd></div>
+      <div><dt class="label">CGPA</dt><dd>{education.cgpa}</dd></div>
+      <div><dt class="label">Interests</dt><dd><ul>{interests.map((i) => <li>{i}</li>)}</ul></dd></div>
+      <div><dt class="label">Tools I've used on projects</dt><dd>Verilog · SystemVerilog · Icarus Verilog · Yosys · OpenROAD · Cadence Virtuoso · LTspice · Python</dd></div>
+    </dl>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label"><span class="n">§ 01</span> Selected work</p>
+        <h2>Projects</h2>
+        <p>Every result is labelled: re-run and reproduced, taken from the original project report, or a tool estimate.</p>
+      </div>
+      {featured.map((p, i) => <ProjectEntry project={p} index={i + 1} />)}
+      {others.length > 0 && (
+        <div class="more">
+          <p class="label">Earlier coursework</p>
+          <ul>{others.map((p) => <li><a href={`/projects/${p.id}/`}>{p.data.title}</a> <span class="label">· {p.data.period}</span></li>)}</ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section closing">
+    <div class="wrap split">
+      <div>
+        <p class="label"><span class="n">§ 02</span> Résumé</p>
+        <h2>Two versions, one page each</h2>
+      </div>
+      <ul class="res">
+        {resumes.map((r) => (
+          <li><a href={r.file} download>{r.title} <span class="arrow">↓ PDF</span></a><span class="note">{r.note}</span></li>
+        ))}
+        <li><a href={`mailto:${site.email}`}>{site.email}</a><span class="note">Email</span></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: center; padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(2rem, 1rem + 3vw, 3.5rem); }
+  .intro h1 { margin: 1rem 0 1.25rem; }
+  .lede { max-width: 34ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .hero-fig :global(img) { width: 100%; border-radius: var(--radius); background: var(--plate); box-shadow: 0 1px 0 var(--rule-strong); }
+  .hero-fig figcaption a { white-space: nowrap; }
+  .facts dl { margin: 0; display: grid; grid-template-columns: 1.4fr 0.6fr 1.1fr 1.2fr; border-top: 1px solid var(--ink); }
+  .facts dl > div { padding: 1.1rem 1.25rem 1.4rem 0; }
+  .facts dl > div + div { padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+  .facts dd { margin: 0.55rem 0 0; font-size: 0.97rem; }
+  .facts .sub { color: var(--muted); font-size: 0.88rem; }
+  .facts ul { list-style: none; margin: 0; padding: 0; }
+  .more { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+  .more ul { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+  .more li { padding-block: 0.4rem; }
+  .split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; align-items: start; }
+  .res { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .res li { display: grid; gap: 0.15rem; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+  .res a { font-weight: 500; text-decoration: none; display: flex; justify-content: space-between; gap: 1rem; min-height: 28px; }
+  .res a:hover { color: var(--accent-ink); }
+  .note { font-size: 0.88rem; color: var(--muted); }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .facts dl { grid-template-columns: 1fr 1fr; }
+    .facts dl > div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .facts dl > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    .split { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .facts dl { grid-template-columns: 1fr; }
+    .facts dl > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  }
+</style>

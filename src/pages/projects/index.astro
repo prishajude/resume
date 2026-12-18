@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectEntry from '../../components/ProjectEntry.astro';
+import { allProjects } from '../../lib/projects';
+import { categories } from '../../data/site';
+
+const projects = await allProjects();
+// Only show categories that have at least one project
+const used = (Object.keys(categories) as (keyof typeof categories)[]).filter((k) => projects.some((p) => p.data.categories.includes(k)));
+---
+<Base title="Projects" description="Engineering projects by Prisha Jude: transistor-level CMOS design, SystemVerilog RTL and verification, RTL-to-GDSII, analog circuits and semiconductor yield software.">
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="label"><span class="n">Projects</span> · {projects.length} published</p>
+      <h1>Projects</h1>
+      <p>Newest first. Every project links to its GitHub repository; team projects are marked as such.</p>
+    </div>
+    {used.length > 1 && (
+      <div class="filters" role="group" aria-label="Filter projects by category">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        {used.map((k) => <button type="button" data-filter={k} aria-pressed="false">{categories[k]}</button>)}
+      </div>
+    )}
+    <p class="status label" aria-live="polite"></p>
+    <div class="list">
+      {projects.map((p) => <ProjectEntry project={p} headingLevel="h2" />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .filters button { min-height: 44px; padding: 0.4rem 0.95rem; font: 500 0.9rem var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--rule-strong); border-radius: 999px; cursor: pointer; }
+  .filters button:hover { border-color: var(--ink); }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .status { min-height: 1.5em; margin: 0.75rem 0 0; }
+  .list :global(.entry[hidden]) { display: none; }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const entries = document.querySelectorAll<HTMLElement>('.list .entry');
+  const status = document.querySelector('.status');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter!;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      let shown = 0;
+      entries.forEach((e) => {
+        const match = f === 'all' || e.dataset.categories!.split(' ').includes(f);
+        e.hidden = !match;
+        if (match) shown++;
+      });
+      if (status) status.textContent = f === 'all' ? '' : `Showing ${shown} of ${entries.length}`;
+    }),
+  );
+</script>

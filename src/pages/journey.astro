@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { allProjects } from '../lib/projects';
+import { milestones } from '../data/milestones';
+import { learning } from '../data/skills';
+import { categories } from '../data/site';
+
+const projects = await allProjects();
+type Item = { date: string; period: string; title: string; detail: string; href?: string; tag?: string };
+const items: Item[] = [
+  ...milestones,
+  ...projects.map((p) => ({
+    date: p.data.date,
+    period: p.data.period,
+    title: p.data.title,
+    detail: `${p.data.team}. ${p.data.technologies.slice(0, 4).join(', ')}.`,
+    href: `/projects/${p.id}/`,
+    tag: categories[p.data.categories[0]],
+  })),
+].sort((a, b) => a.date.localeCompare(b.date));
+---
+<Base title="Engineering journey" description="How Prisha Jude's projects progressed from analog circuits to transistor-level CMOS design, SystemVerilog RTL and RTL-to-GDSII flows.">
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="label"><span class="n">Journey</span> · oldest first</p>
+      <h1>Engineering journey</h1>
+      <p>Dates are when each project was completed.</p>
+    </div>
+    <ol class="timeline">
+      {items.map((it) => (
+        <li>
+          <p class="when label">{it.period}</p>
+          <div class="what">
+            {it.tag && <p class="label tag">{it.tag}</p>}
+            <h2>{it.href ? <a href={it.href}>{it.title}</a> : it.title}</h2>
+            <p>{it.detail}</p>
+          </div>
+        </li>
+      ))}
+      <li class="now">
+        <p class="when label">Now</p>
+        <div class="what">
+          <p class="label tag">In progress, not yet a project</p>
+          <h2>Learning Design for Testability</h2>
+          <p>{learning.join(' · ')}</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+</Base>
+<style>
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 9.5rem; top: 0.4rem; bottom: 0; width: 1px; background: var(--rule-strong); }
+  .timeline li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 2rem; padding-bottom: 2.25rem; position: relative; }
+  .timeline li::before { content: ''; position: absolute; left: calc(9.5rem - 4px); top: 0.45rem; width: 9px; height: 9px; background: var(--paper); border: 1px solid var(--ink); }
+  .timeline li:has(a)::before { background: var(--accent); border-color: var(--accent); }
+  .timeline .now::before { background: var(--paper); border-style: dashed; border-color: var(--accent); }
+  .when { margin: 0.2rem 0 0; text-align: right; }
+  .what { padding-left: 1rem; }
+  .what h2 { font-size: var(--step-1); margin: 0.25rem 0 0.4rem; }
+  .what h2 a { text-decoration: none; }
+  .what h2 a:hover { text-decoration: underline; }
+  .what p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
+  .tag { color: var(--accent-ink); }
+  @media (max-width: 640px) {
+    .timeline::before { left: 4px; }
+    .timeline li { grid-template-columns: 1fr; gap: 0.2rem; padding-left: 1.5rem; }
+    .timeline li::before { left: 0; }
+    .when { text-align: left; }
+    .what { padding-left: 0; }
+  }
+</style>

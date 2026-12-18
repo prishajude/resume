@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="760" height="380" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Worst-case measured delay per full adder</text>
+<line x1="70" x2="730" y1="310.0" y2="310.0" stroke="#ddd"/><text x="64" y="314.0" text-anchor="end" fill="#555">0</text>
+<line x1="70" x2="730" y1="258.0" y2="258.0" stroke="#ddd"/><text x="64" y="262.0" text-anchor="end" fill="#555">77</text>
+<line x1="70" x2="730" y1="206.0" y2="206.0" stroke="#ddd"/><text x="64" y="210.0" text-anchor="end" fill="#555">154</text>
+<line x1="70" x2="730" y1="154.0" y2="154.0" stroke="#ddd"/><text x="64" y="158.0" text-anchor="end" fill="#555">230</text>
+<line x1="70" x2="730" y1="102.0" y2="102.0" stroke="#ddd"/><text x="64" y="106.0" text-anchor="end" fill="#555">307</text>
+<line x1="70" x2="730" y1="50.0" y2="50.0" stroke="#ddd"/><text x="64" y="54.0" text-anchor="end" fill="#555">384</text>
+<text transform="translate(16,180.0) rotate(-90)" text-anchor="middle" fill="#333">Delay (ps)</text>
+<rect x="83.2" y="88.2" width="50.8" height="221.8" fill="#3b6ea8"/>
+<text x="108.6" y="85.2" text-anchor="middle" font-size="10" fill="#333">327.6</text>
+<rect x="136.0" y="155.9" width="50.8" height="154.1" fill="#d08c2c"/>
+<text x="161.4" y="152.9" text-anchor="middle" font-size="10" fill="#333">227.7</text>
+<text x="136.0" y="328" text-anchor="middle">FA1 static</text>
+<rect x="215.2" y="151.5" width="50.8" height="158.5" fill="#3b6ea8"/>
+<text x="240.6" y="148.5" text-anchor="middle" font-size="10" fill="#333">234.2</text>
+<rect x="268.0" y="221.7" width="50.8" height="88.3" fill="#d08c2c"/>
+<text x="293.4" y="218.7" text-anchor="middle" font-size="10" fill="#333">130.4</text>
+<text x="268.0" y="328" text-anchor="middle">FA2 TG</text>
+<rect x="347.2" y="112.9" width="50.8" height="197.1" fill="#3b6ea8"/>
+<text x="372.6" y="109.9" text-anchor="middle" font-size="10" fill="#333">291.2</text>
+<rect x="400.0" y="83.9" width="50.8" height="226.1" fill="#d08c2c"/>
+<text x="425.4" y="80.9" text-anchor="middle" font-size="10" fill="#333">334</text>
+<text x="400.0" y="328" text-anchor="middle">FA3 XOR/XNOR</text>
+<rect x="479.2" y="186.1" width="50.8" height="123.9" fill="#3b6ea8"/>
+<text x="504.6" y="183.1" text-anchor="middle" font-size="10" fill="#333">183.1</text>
+<rect x="532.0" y="259.8" width="50.8" height="50.2" fill="#d08c2c"/>
+<text x="557.4" y="256.8" text-anchor="middle" font-size="10" fill="#333">74.14</text>
+<text x="532.0" y="328" text-anchor="middle">FA4 hybrid</text>
+<rect x="611.2" y="127.0" width="50.8" height="183.0" fill="#3b6ea8"/>
+<text x="636.6" y="124.0" text-anchor="middle" font-size="10" fill="#333">270.4</text>
+<rect x="664.0" y="240.2" width="50.8" height="69.8" fill="#d08c2c"/>
+<text x="689.4" y="237.2" text-anchor="middle" font-size="10" fill="#333">103.1</text>
+<text x="664.0" y="328" text-anchor="middle">FA5 compact</text>
+<rect x="70" y="350" width="12" height="12" fill="#3b6ea8"/><text x="86" y="360">Sum delay (ps)</text>
+<rect x="210.8" y="350" width="12" height="12" fill="#d08c2c"/><text x="226.8" y="360">Carry delay (ps)</text>
+<text x="750" y="374" text-anchor="end" font-size="10" fill="#777">Source: Virtuoso calculator measurements in original report</text></svg>

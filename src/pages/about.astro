@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, education, interests } from '../data/site';
+---
+<Base title="About" description="About Prisha Jude: B.Tech Electronics Engineering (VLSI Design and Technology) at VIT Chennai, working toward Design-for-Testability and EDA R&D.">
+  <section class="section wrap about">
+    <div class="section-head">
+      <p class="label"><span class="n">About</span></p>
+      <h1>About me</h1>
+    </div>
+    <div class="cols">
+      <div class="narrow prose">
+        <p class="lede">I'm studying Electronics Engineering with a specialisation in VLSI Design and Technology at VIT Chennai, and I'll graduate in 2028.</p>
+        <p>My projects started at circuit level. In my fourth semester we compared op-amp automatic gain control loops in LTspice and built an audio amplifier on a breadboard. In my fifth semester I moved down to transistors and up to systems at the same time. I drew and measured five full-adder topologies in Cadence Virtuoso on my own, and with two classmates I worked on SystemVerilog designs we verified in simulation. One of those we took all the way through synthesis and place-and-route to a routed layout.</p>
+        <p>That work taught me to be careful about where a number comes from: measured in simulation, estimated by a tool, or produced by a model. I don't compare numbers that weren't produced the same way.</p>
+        <p>Next I want to work on test: how a chip is made observable and checkable once it's built. I'm learning scan design, fault models and ATPG, and I'm aiming for internships in Design-for-Testability, digital design and verification, and EDA R&amp;D.</p>
+      </div>
+      <aside class="facts">
+        <div><p class="label">Education</p><p>{education.degree}</p><p class="sub">{education.institution}<br />{education.years}<br />CGPA {education.cgpa}</p></div>
+        <div><p class="label">Interests</p><ul>{interests.map((i) => <li>{i}</li>)}</ul></div>
+        <div><p class="label">Elsewhere</p><ul><li><a href={site.github}>GitHub</a></li>{site.linkedin && <li><a href={site.linkedin}>LinkedIn</a></li>}<li><a href={`mailto:${site.email}`}>{site.email}</a></li></ul></div>
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  .cols { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 5vw, 6rem); }
+  .prose p { font-size: 1.05rem; }
+  .prose .lede { font-size: var(--step-1); }
+  .facts { display: grid; gap: 1.75rem; align-content: start; border-top: 1px solid var(--ink); padding-top: 1.25rem; }
+  .facts p { margin: 0.35rem 0 0; }
+  .facts .sub { color: var(--muted); font-size: 0.92rem; }
+  .facts ul { list-style: none; padding: 0; margin: 0.35rem 0 0; display: grid; gap: 0.2rem; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+</style>
