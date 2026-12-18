@@ -1,4 +1,4 @@
-# prishajude.github.io
+# Resume
 
 Personal engineering portfolio of **Prisha Jude**: VLSI Design & Technology, VIT Chennai.
 Static site built with [Astro](https://astro.build), deployed to GitHub Pages by GitHub Actions.
